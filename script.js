@@ -1,16 +1,13 @@
-async function getWeather(){
-    let data = await response.json();
-    let icon =
-data.weather[0].icon;
+// script.js
 
-document.getElementById("weatherIcon").src =
-`https://openweathermap.org/img/wn/${icon}@2x.png`;
+async function getWeather(){
 
     let city = document.getElementById("city").value;
-    document.getElementById("btnText").innerHTML =
-"Loading...";
 
-    let apiKey = "f1721de9d54dc6fbd8f040c589a1187f";
+    document.getElementById("btnText").innerHTML =
+    "Loading...";
+
+    let apiKey = "YOUR_API_KEY";
 
     let url =
     `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
@@ -23,12 +20,41 @@ document.getElementById("weatherIcon").src =
 
         if(data.cod === "404"){
 
-            alert("City not found");
+            document.getElementById("cityName").innerHTML =
+            "City not found";
+
+            document.getElementById("btnText").innerHTML =
+            "Search";
 
             return;
         }
-        document.getElementById("btnText").innerHTML =
-"Search";
+
+        let icon =
+        data.weather[0].icon;
+
+        document.getElementById("weatherIcon").src =
+        `https://openweathermap.org/img/wn/${icon}@2x.png`;
+
+        let weatherType =
+        data.weather[0].main;
+
+        if(weatherType === "Clouds"){
+
+            document.body.style.background =
+            "linear-gradient(to right,#757f9a,#d7dde8)";
+        }
+
+        else if(weatherType === "Rain"){
+
+            document.body.style.background =
+            "linear-gradient(to right,#4b79a1,#283e51)";
+        }
+
+        else if(weatherType === "Clear"){
+
+            document.body.style.background =
+            "linear-gradient(to right,#56ccf2,#2f80ed)";
+        }
 
         document.getElementById("cityName").innerHTML =
         data.name;
@@ -44,13 +70,26 @@ document.getElementById("weatherIcon").src =
 
         document.getElementById("wind").innerHTML =
         `Wind Speed: ${data.wind.speed} km/h`;
+
+        let currentDate = new Date();
+
+        document.getElementById("dateTime").innerHTML =
+        currentDate.toLocaleString();
+
+        document.getElementById("btnText").innerHTML =
+        "Search";
     }
 
     catch(error){
 
-        alert("Something went wrong");
+        document.getElementById("cityName").innerHTML =
+        "Error fetching data";
+
+        document.getElementById("btnText").innerHTML =
+        "Search";
     }
 }
+
 document.getElementById("city")
 .addEventListener("keypress",function(event){
 
