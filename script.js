@@ -7,7 +7,7 @@ async function getWeather(){
     document.getElementById("btnText").innerHTML =
     "Loading...";
 
-    let apiKey = "YOUR_API_KEY";
+    let apiKey = "f1721de9d54dc6fbd8f040c589a1187f";
 
     let url =
     `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
