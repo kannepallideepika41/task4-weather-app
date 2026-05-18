@@ -1,6 +1,14 @@
 async function getWeather(){
+    let data = await response.json();
+    let icon =
+data.weather[0].icon;
+
+document.getElementById("weatherIcon").src =
+`https://openweathermap.org/img/wn/${icon}@2x.png`;
 
     let city = document.getElementById("city").value;
+    document.getElementById("btnText").innerHTML =
+"Loading...";
 
     let apiKey = "f1721de9d54dc6fbd8f040c589a1187f";
 
@@ -19,6 +27,8 @@ async function getWeather(){
 
             return;
         }
+        document.getElementById("btnText").innerHTML =
+"Search";
 
         document.getElementById("cityName").innerHTML =
         data.name;
@@ -41,3 +51,11 @@ async function getWeather(){
         alert("Something went wrong");
     }
 }
+document.getElementById("city")
+.addEventListener("keypress",function(event){
+
+    if(event.key === "Enter"){
+
+        getWeather();
+    }
+});

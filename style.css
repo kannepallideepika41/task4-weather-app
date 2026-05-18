@@ -58,3 +58,17 @@ button:hover{
     transform:scale(1.05);
     transition:0.3s;
 }
+#weatherIcon{
+    width:100px;
+}
+
+@media(max-width:500px){
+
+    .container{
+        width:95%;
+    }
+
+    .search-box{
+        flex-direction:column;
+    }
+}
